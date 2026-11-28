@@ -147,3 +147,41 @@ The project demonstrates the team's technical collaboration, engineering capabil
 
 The resulting MVP provides a working foundation for accessible, engaging digital learning and demonstrates the team's ability to translate a social challenge into a cloud-based software product. Its value is not limited to the initial release: the architecture supports continued improvement in accessibility, learning analytics, content availability and AI-assisted educational experiences. These future enhancements build on the delivered MVP rather than defining it as incomplete.
 
+<!-- LIVE-AI-ACCEPTANCE:START -->
+## Latest Live AI Acceptance — 28 November 2026
+
+| Test | Verified result |
+|---|---|
+| Gemini generation | HTTP 201, 11.95 seconds |
+| Firestore retrieval | HTTP 200 |
+| NVIDIA Nemotron verification | HTTP 200, 9.99 seconds |
+| Generated lesson blocks | 2/2 |
+| Supported claim evaluations | 4/4 |
+| Exact evidence matches | 4/4 |
+| Integration and regression tests | 7 passed |
+| GitHub CI checks | 2 passed |
+| Mock mode | Disabled |
+
+### Tested Configuration
+
+- Cloud Run: africa-south1
+- Gemini: gemini-3.8-flash, global endpoint
+- Gemini SDK timeout: 60 seconds
+- SDK attempts: 1
+- Configurable output limit: 2048 tokens
+- Firestore draft persistence
+- Firebase teacher authorization
+- NVIDIA credentials managed through Secret Manager
+- Tested revision: learnlite-api-staging-00010-xic
+
+### Evaluation and Release Limitations
+
+- Live acceptance covers a small two-block lesson.
+- Teacher approval remains mandatory.
+- The separate 27-claim evaluation achieved 23/27
+  agreement (85.2%), below the 90% target.
+- No false claim was marked SUPPORTED in that evaluation.
+- The enhanced AI content builder is demonstrated via API.
+- Candidate promotion and final Android smoke testing
+  remain pending.
+<!-- LIVE-AI-ACCEPTANCE:END -->

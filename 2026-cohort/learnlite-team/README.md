@@ -255,3 +255,31 @@ Launchpad Program.
 The iOS build has not been completed for this MVP.
 AI integration status must be verified against the final
 approved code and live deployment results.
+
+<!-- FINAL-DELIVERABLES:START -->
+## Final Submission Deliverables
+
+| Deliverable | Resource |
+|---|---|
+| Written project summary | [Project Summary PDF](docs/PROJECT-SUMMARY.pdf) |
+| Markdown project summary | [Project Summary](docs/PROJECT-SUMMARY.md) |
+| Presentation video | [Download MP4](presentation/LearnLite_presentation_video.mp4) |
+| Educational module | [Module 1 Lesson Plan](docs/Module-1-Lesson-Plan.docx) |
+| Technical handover | [Technical Handover](TECHNICAL-HANDOVER.md) |
+| Application source | [Source Code](src/) |
+| AI evaluation | [Evaluation Evidence](src/ai-verification/) |
+| Android application | [Download APK](https://expo.dev/artifacts/eas/-hZjFNT_jJluGWwpOfZ4hYDqV72gs8L0Qn9a9-9SvV0.apk) |
+| Live backend | [API Documentation](https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs) |
+
+### Latest AI Acceptance
+
+On 28 November 2026, the enhanced teacher AI API
+successfully completed live Gemini generation,
+Firestore persistence and NVIDIA Nemotron verification.
+
+The tested candidate is revision
+`learnlite-api-staging-00010-xic`.
+
+PR #22 approval and production traffic promotion
+remain pending at the time of this documentation update.
+<!-- FINAL-DELIVERABLES:END -->
