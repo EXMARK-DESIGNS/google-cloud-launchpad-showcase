@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
 COPY app/ ./app/
+COPY ai_content_api/ ./ai_content_api/
 
 ENV PYTHONUNBUFFERED=1
 ENV PORT=8080

@@ -10,6 +10,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi import Depends
 from google.api_core.exceptions import Conflict
 from google.cloud import firestore
 from pydantic import BaseModel, ConfigDict, Field
@@ -273,3 +274,23 @@ def create_course(
     ref = db.collection("courses").document()
     ref.set(data)
     return {"id": ref.id, **data}
+
+
+# ---------------------------------------------------------------------------
+# AI content module: Gemini drafting, Nemotron fact-checking, teacher approval
+# Endpoints: /api/v1/teacher/ai-content/...   (package: apps/api/ai_content_api)
+# ---------------------------------------------------------------------------
+from ai_content_api import build_router as build_ai_content_router  # noqa: E402
+
+
+def require_ai_content_teacher(user: dict = Depends(get_current_user), db=Depends(get_db)) -> dict:
+    """Same rule as the rest of the API: verified Firebase token, active account,
+    and teacher role from the verified custom claim (via profile_for)."""
+    profile = profile_for(user, db)  # 403 if the account is not active
+    if profile.get("role") != "teacher":
+        raise HTTPException(status_code=403, detail="Teacher access required")
+    return {"uid": user["uid"], "role": "teacher",
+            "name": profile.get("name") or user.get("name") or "", "email": profile.get("email", "")}
+
+
+app.include_router(build_ai_content_router(require_teacher=require_ai_content_teacher), prefix="/api/v1")

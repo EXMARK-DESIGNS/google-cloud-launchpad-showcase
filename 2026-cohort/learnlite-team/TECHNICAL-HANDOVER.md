@@ -89,3 +89,15 @@ NVIDIA credentials are managed through Secret Manager.
 
 This document represents the verified staging snapshot,
 not an assertion of full production readiness.
+
+## Final Backend Release — 28 November 2026
+
+- Development PR #22: merged.
+- Active Cloud Run revision: `learnlite-api-staging-00010-xic`.
+- Traffic allocation: 100%.
+- Live health and AI route verification: passed.
+- Gemini, Firestore and NVIDIA acceptance: passed.
+- Final Android smoke test: pending.
+- MMC official acceptance: pending.
+
+[Final Release Documentation](FINAL-RELEASE.md)

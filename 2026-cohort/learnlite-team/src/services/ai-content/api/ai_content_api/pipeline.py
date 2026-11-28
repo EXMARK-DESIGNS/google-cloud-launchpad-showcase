@@ -43,10 +43,21 @@ def mock_mode() -> bool:
     return os.environ.get("LEARNLITE_MOCK", "").strip().lower() in ("1", "true", "yes")
 
 
+def gcp_project() -> str:
+    """GOOGLE_CLOUD_PROJECT, or GOOGLE_CLOUD_PROJECT_ID as used by the LearnLite backend."""
+    return os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("GOOGLE_CLOUD_PROJECT_ID") or ""
+
+
+def gemini_location() -> str:
+    """Vertex AI location for Gemini. Deliberately not GOOGLE_CLOUD_REGION: the app's region
+    (e.g. africa-south1) may not offer Gemini."""
+    return os.environ.get("GEMINI_LOCATION") or os.environ.get("GOOGLE_CLOUD_LOCATION") or "us-central1"
+
+
 def gemini_backend() -> str:
     if mock_mode():
         return "mock"
-    if os.environ.get("GOOGLE_CLOUD_PROJECT"):
+    if gcp_project():
         return "vertex"
     if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
         return "api_key"
@@ -131,11 +142,20 @@ def _gemini_client():
     from google import genai
     route = gemini_backend()
     if route == "vertex":
-        return genai.Client(enterprise=True, project=os.environ["GOOGLE_CLOUD_PROJECT"],
-                            location=os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"))
+        return genai.Client(
+            vertexai=True,
+            project=gcp_project(),
+            location=gemini_location(),
+            http_options=genai.types.HttpOptions(
+                timeout=60000,
+                retry_options=genai.types.HttpRetryOptions(
+                    attempts=1
+                )
+            )
+        )
     if route == "api_key":
         return genai.Client(api_key=os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
-    raise RuntimeError("Gemini is not configured. Set GOOGLE_CLOUD_PROJECT (Vertex AI) or GEMINI_API_KEY.")
+    raise RuntimeError("Gemini is not configured. Set GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_PROJECT_ID (Vertex AI) or GEMINI_API_KEY.")
 
 
 def _parse_json(text: str) -> dict:
@@ -148,11 +168,15 @@ def _parse_json(text: str) -> dict:
 
 def call_gemini(prompt: str) -> list[dict]:
     from google.genai import types
-    resp = _gemini_client().models.generate_content(
-        model=GEMINI_MODEL, contents=prompt,
-        config=types.GenerateContentConfig(system_instruction=DRAFT_SYSTEM,
-                                           response_mime_type="application/json",
-                                           response_json_schema=BLOCK_SCHEMA, temperature=0.3))
+    with _gemini_client() as client:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL, contents=prompt,
+            config=types.GenerateContentConfig(system_instruction=DRAFT_SYSTEM,
+                                               response_mime_type="application/json",
+                                               response_json_schema=BLOCK_SCHEMA, temperature=0.3,
+                                               max_output_tokens=int(
+                                                   os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "2048")
+                                               )))
     data = resp.parsed if isinstance(getattr(resp, "parsed", None), dict) else _parse_json(resp.text)
     return data.get("blocks", [])
 
