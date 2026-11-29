@@ -31,3 +31,5 @@ are tracked separately.
 - MMC official acceptance: pending.
 
 [Final Release Documentation](FINAL-RELEASE.md)
+
+- [Application Screenshots](screenshots/README.md)

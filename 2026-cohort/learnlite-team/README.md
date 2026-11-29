@@ -169,12 +169,12 @@ that all final mobile functionality passed device testing.
 ### 12. Application Screenshots
 
 Final approved screenshots:
-[ADD SCREENSHOT LINKS]
+[View Application Screenshots](screenshots/README.md)
 
 ### 13. Product Demonstration
 
 Recorded walkthrough (maximum five minutes):
-[ADD PUBLICLY ACCESSIBLE VIDEO LINK]
+[Watch or Download Presentation Video](presentation/LearnLite_presentation_video.mp4)
 
 Presentation (maximum eight slides):
 [View LearnLite Final Presentation](https://docs.google.com/presentation/d/1fBXGhE0Bb7SXsQ4TPOhIih-HsKxrqYipIHWOblvSJ5Y/edit?usp=sharing)
@@ -249,7 +249,7 @@ Launchpad Program.
 ### Final Presentation Materials
 
 - **Presentation deck (maximum 8 slides):** [View LearnLite Final Presentation](https://docs.google.com/presentation/d/1fBXGhE0Bb7SXsQ4TPOhIih-HsKxrqYipIHWOblvSJ5Y/edit?usp=sharing)
-- **Recorded walkthrough (maximum 5 minutes):** Pending final approved link
+- **Recorded walkthrough (maximum 5 minutes):** [Presentation Video](presentation/LearnLite_presentation_video.mp4)
 - **Android real-device QA report:** Pending team sign-off
 
 The iOS build has not been completed for this MVP.
@@ -280,8 +280,8 @@ Firestore persistence and NVIDIA Nemotron verification.
 The tested candidate is revision
 `learnlite-api-staging-00010-xic`.
 
-PR #22 approval and production traffic promotion
-remain pending at the time of this documentation update.
+PR #22 has been merged and the verified backend
+revision has been promoted to 100% traffic.
 <!-- FINAL-DELIVERABLES:END -->
 
 ## Final Backend Release — 28 November 2026
