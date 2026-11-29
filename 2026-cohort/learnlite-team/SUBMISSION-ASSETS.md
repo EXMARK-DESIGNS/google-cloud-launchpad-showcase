@@ -33,3 +33,32 @@ are tracked separately.
 [Final Release Documentation](FINAL-RELEASE.md)
 
 - [Application Screenshots](screenshots/README.md)
+
+<!-- WEB-RELEASE:START -->
+## Public Web Application — Signature Edition
+
+LearnLite provides browser access alongside its Android MVP.
+
+- Public application: https://learnlite-514514.web.app
+- Hosting: Firebase Hosting
+- Frontend: Expo / React Native Web
+- Backend: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
+- Active Cloud Run revision at web release: `learnlite-api-staging-00012-sow`
+- Authentication: Firebase Authentication
+- Branding: Custom educational logo
+- Positioning: Learn anywhere. Teach everywhere.
+- Android APK: Available through the public landing page
+
+The public website includes responsive navigation,
+student and educator product showcases, application
+screenshots, technology information and contributor profiles.
+
+Downloaded learning content supports offline study on
+supported devices. Authentication, initial downloads,
+AI generation and server synchronization require connectivity.
+
+The landing page has been visually approved.
+Full authenticated browser and native Android acceptance
+remain separate verification activities.
+
+<!-- WEB-RELEASE:END -->
