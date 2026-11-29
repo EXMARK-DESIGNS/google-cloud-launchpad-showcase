@@ -1,4 +1,5 @@
-import { Redirect, useSegments } from 'expo-router';
+import { Redirect, usePathname, useSegments } from 'expo-router';
+import PublicLanding from '@/components/public-landing';
 import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -43,6 +44,7 @@ export default function TabsLayout() {
   const authenticated = useAuthStore((s) => s.authenticated);
   const role = useAuthStore((s) => s.role);
   const segments = useSegments();
+  const pathname = usePathname();
   const loadTeacherData = useTeacherStore((s) => s.loadAll);
   const loadStudentData = useStudentStore((s) => s.loadAll);
   const refreshTeacherData = useTeacherStore((s) => s.refreshPeople);
@@ -59,7 +61,12 @@ export default function TabsLayout() {
   // Changes made by other people show up on their own, without signing out and in.
   useLiveRefresh(role === 'teacher' ? refreshTeacherData : refreshStudentData, authenticated);
 
-  if (!authenticated) return <Redirect href="/login" />;
+  if (!authenticated) {
+    if (Platform.OS === 'web' && pathname === '/') {
+      return <PublicLanding />;
+    }
+    return <Redirect href="/login" />;
+  }
 
   // NativeTabs only registers the routes declared as triggers. If a teacher lands on a
   // student tab (or "/" on cold start), that route is missing from the native navigator
