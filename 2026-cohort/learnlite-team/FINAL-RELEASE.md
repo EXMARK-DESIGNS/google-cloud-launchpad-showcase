@@ -63,28 +63,64 @@ Previous working revision: learnlite-api-staging-00004-pvb
 <!-- WEB-RELEASE:START -->
 ## Public Web Application — Signature Edition
 
-LearnLite provides browser access alongside its Android MVP.
+**Learn anywhere. Teach everywhere.**
 
-- Public application: https://learnlite-514514.web.app
-- Hosting: Firebase Hosting
+LearnLite is an offline-first, AI-assisted educational
+platform designed for students and educators facing
+limited or unreliable internet connectivity.
+
+### Official Application Access
+
+- Primary website: https://learnlite-edu.web.app
+- Alternative website: https://learnlite-edu.firebaseapp.com
+- Legacy website: https://learnlite-514514.web.app
+- Android application: Download from the official website.
+- API documentation: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs
+
+### Deployment Infrastructure
+
+- Google Cloud project: `learnlite-514514`
+- Cloud region: `africa-south1`
 - Frontend: Expo / React Native Web
-- Backend: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
-- Active Cloud Run revision at web release: `learnlite-api-staging-00012-sow`
+- Hosting: Firebase Hosting
 - Authentication: Firebase Authentication
-- Branding: Custom educational logo
-- Positioning: Learn anywhere. Teach everywhere.
-- Android APK: Available through the public landing page
+- Database: Cloud Firestore
+- Backend: Google Cloud Run / FastAPI
+- Active backend revision at domain release: `learnlite-api-staging-00014-qek`
 
-The public website includes responsive navigation,
-student and educator product showcases, application
-screenshots, technology information and contributor profiles.
+### Domain Migration
 
-Downloaded learning content supports offline study on
-supported devices. Authentication, initial downloads,
-AI generation and server synchronization require connectivity.
+The professional Firebase Hosting address
+`learnlite-edu.web.app` is the primary public website.
 
-The landing page has been visually approved.
-Full authenticated browser and native Android acceptance
-remain separate verification activities.
+The legacy address remains operational to preserve
+previously shared links.
+
+Both website domains have been authorized in Firebase
+Authentication and verified against the backend CORS
+configuration.
+
+The backend container image, service account and
+non-CORS environment variables were preserved.
+
+### Offline Learning
+
+Downloaded educational content supports offline study
+on supported devices. Educators can assign content
+while connected for students to access offline.
+
+Initial authentication, content downloads, AI generation
+and server synchronization require connectivity.
+
+### Release Verification
+
+- Premium public website visually approved.
+- Approved website assets verified.
+- Public routes verified.
+- Firebase Authentication domains authorized.
+- Backend health and CORS checks passed.
+- Anonymous access to protected API rejected.
+- Full authenticated browser and Android acceptance
+  remain separate verification activities.
 
 <!-- WEB-RELEASE:END -->

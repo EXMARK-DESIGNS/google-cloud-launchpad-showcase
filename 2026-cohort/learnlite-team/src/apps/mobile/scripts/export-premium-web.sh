@@ -33,9 +33,10 @@ head = '''
 <link rel="icon" type="image/svg+xml" href="/brand/logo.svg">
 <meta property="og:title" content="LearnLite | Learn Anywhere. Teach Everywhere.">
 <meta property="og:description" content="Learn anywhere. Teach everywhere. Accessible education beyond internet connectivity.">
+<link rel="canonical" href="https://learnlite-edu.web.app/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://learnlite-514514.web.app">
-<meta property="og:image" content="https://learnlite-514514.web.app/brand/02-student-dashboard.png">
+<meta property="og:url" content="https://learnlite-edu.web.app">
+<meta property="og:image" content="https://learnlite-edu.web.app/brand/02-student-dashboard.png">
 '''
 
 assert "</head>" in s
