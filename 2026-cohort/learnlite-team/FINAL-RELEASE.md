@@ -11,7 +11,7 @@
 - Project: learnlite-514514
 - Region: africa-south1
 - Service: learnlite-api-staging
-- Active revision: learnlite-api-staging-00010-xic
+- Revision at the 28 November release: learnlite-api-staging-00010-xic
 - Traffic allocation: 100%
 - Source commit: c735ba1b903f40feada1b843c8bb90ca539de66e
 - API: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
@@ -124,3 +124,25 @@ and server synchronization require connectivity.
   remain separate verification activities.
 
 <!-- WEB-RELEASE:END -->
+
+<!-- CURRENT-RELEASE:START -->
+## Latest Verified Release Configuration
+
+- Official website: https://learnlite-edu.web.app
+- Backend API: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
+- Google Cloud project: `learnlite-514514`
+- Region: `africa-south1`
+- Active revision at documentation review: `learnlite-api-staging-00014-qek`
+- Traffic allocation at verification: 100%.
+- Previous domain-migration rollback revision:
+  `learnlite-api-staging-00012-sow`.
+- AI acceptance revision: `learnlite-api-staging-00010-xic`.
+- Final application walkthrough: updated on 2 December 2026.
+- Firebase Hosting, authentication-domain and CORS checks: passed.
+- Authenticated browser and final Android acceptance: pending.
+- MMC official approval: pending.
+
+Historical revisions above describe the recorded
+engineering milestones, not simultaneous active deployments.
+
+<!-- CURRENT-RELEASE:END -->

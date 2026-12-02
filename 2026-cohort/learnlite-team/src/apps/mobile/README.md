@@ -1,298 +1,224 @@
----
+# LearnLite Mobile and Web Application
 
-##  PHASE 0 — HACKATHON WARM-UP
+LearnLite uses Expo, React Native, Expo Router and
+TypeScript to deliver student and educator experiences.
 
-**Our LearnLite development journey begins here!**
+The released MVP includes a downloadable Android
+application and a public browser application.
 
-On 6 November 2026, our team is participating
-in the Women in Tech × MMC × Newly
-Vibe Coding Hackathon.
+## Official Application
 
-We aim to build our first functional
-offline-first learning MVP.
+- Website: https://learnlite-edu.web.app
+- Android download: available on the website
+- API documentation:
+  https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs
 
-This hackathon is the foundation of our
-long-term LearnLite engineering project.
+## Prerequisites
 
-### 👉 [OPEN THE HACKATHON COMMAND CENTRE](./HACKATHON-WARMUP/README.md)
+- A supported Node.js LTS installation
+- npm or the project's declared package manager
+- Firebase web application configuration
+- A running LearnLite backend
+- Android Studio and Android SDK for native local builds
+- Xcode on macOS for iOS development
 
-**Development Platform:** Newly
+Check the Expo SDK and React Native compatibility
+requirements before choosing a Node.js version.
 
-**Duration:** 2 Hours
+The project declares pnpm 9.15 and also includes
+a Bun dependency lockfile. Use a consistent package
+manager in your development environment.
 
-**Focus:** Offline Learning MVP
+## Local Installation
 
-**Cloud Infrastructure:** Not required
-for this phase.
-
-
-
-
-
-
-# LEARNLITE CAPSTONE PROJECT
-
-### Offline-First AI-Assisted Learning Platform
-
-LearnLite is a collaborative cloud engineering project
-focused on delivering educational content to learners
-in low-connectivity environments.
-
-The platform aims to support offline learning,
-learner progress tracking, secure synchronization,
-and AI-assisted educational experiences.
-
-## Run the mobile application
-
-The current application lives in `apps/mobile` and uses Expo, React Native, and Expo Router. Run the following commands from that directory.
-
-### Requirements
-
-- Node.js 20 or newer.
-- `pnpm` 9.15 (the project declares this version in `package.json`).
-- For iOS: macOS, Xcode, and a configured simulator. Testing on a physical iPhone also requires an Apple account and a connected device.
-- For Android: Android Studio, Android SDK, and either a configured emulator or a device with USB debugging enabled.
-- For web: a modern browser, preferably Chrome, Edge, or Safari.
-
-### 1. Install dependencies
+Run from this directory:
 
 ```bash
-cd apps/mobile
-corepack enable
-pnpm install
+npm install
+cp .env.example .env
 ```
 
-If `pnpm` is not installed, Corepack can enable it. You can also install it globally with `npm install -g pnpm@9.15.0`.
+The npm workflow was used for the delivered
+web build. Alternative package managers may require
+their own installation and native dependency setup.
 
-### 2. Start the development server
+## Environment Configuration
+
+Fill in the values in `.env` using the Firebase
+web application configuration for your own development
+project.
+
+```dotenv
+EXPO_PUBLIC_API_URL=http://localhost:8000
+EXPO_PUBLIC_FIREBASE_API_KEY=YOUR_FIREBASE_WEB_API_KEY
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=YOUR_PROJECT.firebaseapp.com
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=YOUR_PROJECT
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=YOUR_STORAGE_BUCKET
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=YOUR_SENDER_ID
+EXPO_PUBLIC_FIREBASE_APP_ID=YOUR_APP_ID
+```
+
+The Firebase project must match the backend's
+`GOOGLE_CLOUD_PROJECT` configuration.
+
+For browser development, localhost addresses work
+when the API and frontend are on the same computer.
+
+For physical devices, use a reachable development
+API address instead of localhost.
+
+For an Android emulator, the host computer is
+normally accessible through `10.0.2.2`.
+
+Only public client configuration belongs in
+`EXPO_PUBLIC_*` variables. These values are bundled
+into the application and are not secret storage.
+
+Never place service-account private keys, NVIDIA
+credentials or server-side AI keys in these variables.
+
+## Start the Web Application
 
 ```bash
-pnpm start
+npm run web
 ```
 
-Expo DevTools will open and display a QR code. You can also use these terminal shortcuts:
+Open the local address printed by Expo.
 
-- `w`: open the web version.
-- `i`: open the iOS simulator.
-- `a`: open the Android emulator.
-- `r`: reload the application.
-- `m`: open the development menu.
+The backend must allow that origin in its CORS
+configuration.
 
-Clear the Metro cache if stale screens or module errors appear:
+## Start Android Development
+
+Start an emulator or connect a configured Android
+device before running:
 
 ```bash
-pnpm exec expo start --clear
+npm run android
 ```
 
-### View the application on the web
+Native modules may require an Expo development build.
 
-The direct command is:
+Where necessary, build a development client using
+the existing EAS configuration:
 
 ```bash
-cd apps/mobile
-pnpm web
+npx eas-cli login
+npx eas-cli build --profile development --platform android
+npx expo start --dev-client
 ```
 
-You can also start Expo and press `w`:
+EAS builds require an appropriately authorized
+Expo account.
+
+## Source Validation
 
 ```bash
-pnpm start
+npm run typecheck
 ```
 
-The web application will open at the address shown by Expo, usually `http://localhost:8081`.
+## Web Export
 
-### Test on iOS
+The repository includes a reusable export script
+that incorporates the approved website branding,
+screenshots and social sharing metadata.
 
-#### iOS simulator
-
-1. Install Xcode from the Mac App Store.
-2. Open Xcode once and accept its licenses.
-3. Install an iOS runtime and create/open a simulator from **Window → Devices and Simulators**.
-4. Run:
+With the required Firebase client configuration
+available in the environment:
 
 ```bash
-cd apps/mobile
-pnpm ios
+bash scripts/export-premium-web.sh "$PWD/dist"
 ```
 
-If the simulator is already open, Expo will use it automatically. You can also run `pnpm start` and press `i`.
+The generated output can be served using a static
+web host with single-page application route rewrites.
 
-#### Physical iPhone
+Firebase Hosting is the deployed hosting service.
 
-For a quick preview, connect the iPhone and scan Expo's QR code with Expo Go if the app version is compatible. Some LearnLite native modules require a development build; in that case, use the [Development build](#development-build-recommended-for-native-testing) section.
+Use your own authorized Firebase Hosting site
+for development deployments.
 
-The phone and computer must be on the same Wi-Fi network. If the network blocks the connection, try:
+## Authentication
+
+The current application uses Firebase Authentication.
+
+Email/password authentication requires valid
+registered Firebase accounts.
+
+The client passes Firebase ID tokens to the backend.
+The backend validates those tokens and enforces roles.
+
+Teacher access is granted through authorized
+Firebase custom claims. Student and teacher permissions
+are not interchangeable.
+
+Social sign-in controls should not be described as
+fully operational unless independently verified.
+
+## Student Experience
+
+- Classroom enrollment
+- Assigned learning modules
+- Interactive lessons and activities
+- Progress tracking and gamification
+- Downloaded lessons and offline study on supported devices
+- Synchronization when connectivity returns
+
+## Educator Experience
+
+- Classroom management
+- Module authoring and publishing
+- Classroom assignment
+- Student participation and progress
+
+The advanced Gemini/NVIDIA AI authoring workflow
+is currently demonstrated through backend APIs,
+rather than an integrated mobile AI builder interface.
+
+## Offline Learning
+
+Initial authentication, content downloads and
+server synchronization require network connectivity.
+
+Download supported modules before going offline.
+
+After reconnecting, allow pending progress to
+synchronize and verify its server-side state.
+
+Offline behavior may differ between native Android
+and browser environments.
+
+## Troubleshooting
+
+Clear the Expo bundler cache:
 
 ```bash
-pnpm exec expo start --tunnel
+npx expo start --clear
 ```
 
-### Test on Android
-
-#### Android emulator
-
-1. Install Android Studio.
-2. Install the Android SDK and Platform Tools, then create a virtual device from **Device Manager**.
-3. Start the emulator.
-4. Run:
+If the development port is occupied:
 
 ```bash
-cd apps/mobile
-pnpm android
+npx expo start --port 8082
 ```
 
-You can also run `pnpm start` and press `a`.
+For authentication or API errors, verify:
 
-#### Physical Android device
+- Firebase project configuration
+- Valid account credentials
+- Firebase ID token validity
+- Server-side role assignment
+- Backend API URL
+- Backend CORS configuration
+- Network connectivity
 
-Enable **Developer options** and **USB debugging**, connect the device, and verify that it appears with `adb devices`. Then run `pnpm android`. To use Expo Go, open Expo Go on the device and scan the QR code shown by `pnpm start`.
+## Release Limitations
 
-If the emulator or phone cannot reach Metro, make sure it is on the same network or use `pnpm exec expo start --tunnel`.
+The Android APK and web application are available.
 
-### Development build (recommended for native testing)
+The iOS release is outside the current MVP.
 
-LearnLite includes `expo-dev-client` and EAS configuration. Use a development build when Expo Go cannot load a native module, or when testing audio, secure storage, native icons, or another platform integration.
-
-Install/use the EAS CLI:
-
-```bash
-cd apps/mobile
-pnpm dlx eas-cli login
-pnpm dlx eas-cli build --profile development --platform ios
-pnpm dlx eas-cli build --profile development --platform android
-```
-
-After installing the generated build on the simulator/device, start Metro for the development client:
-
-```bash
-pnpm exec expo start --dev-client
-```
-
-The `development` profile generates an Android APK according to `eas.json`. On iOS, EAS will request the Apple team and credentials required to sign the build.
-
-### Current testing status
-
-- The frontend currently uses local stores persisted with MMKV; a backend is not required to open it.
-- Sign-in and registration are in demo mode: any email and password will work.
-- Classroom, module, assignment, and student data include device-local seed data.
-- Backend synchronization, real accounts, and push notifications still need to be connected according to [`BACKEND_REQUIREMENTS.md`](./BACKEND_REQUIREMENTS.md).
-
-### Common troubleshooting
-
-**The screen does not change after editing code**
-
-```bash
-pnpm exec expo start --clear
-```
-
-**The port is already in use**
-
-```bash
-pnpm exec expo start --port 8082
-```
-
-**The device cannot find the server**
-
-- Check that the computer and device are on the same network.
-- Temporarily disable a VPN/proxy or use `--tunnel`.
-- On Android, confirm that `adb devices` detects the device.
-
-**Dependency installation fails**
-
-```bash
-rm -rf node_modules
-pnpm install
-```
-
-Do not delete the user's data directory or the global pnpm store; only remove `node_modules` inside `apps/mobile`.
-
-**The old icon or splash screen is still displayed**
-
-Native icons are bundled into the installed binary. After changing `app.json` or the assets, rebuild/reinstall the development build; reloading Metro does not change the icon of an already-installed application. On the web, clear the browser cache and reload.
-
-## Technology Stack
-
-### Proposed Frontend
-- React
-- TypeScript
-- Progressive Web Application
-- IndexedDB
-
-### Proposed Backend
-- Node.js
-- TypeScript
-- Google Cloud Run
-- Firestore
-- Cloud Storage
-
-### AI Integration
-- NVIDIA AI services
-- Educator-reviewed learning content
-
-### Cloud Infrastructure
-- Google Cloud
-- Secret Manager
-- IAM
-- Cloud Logging and Monitoring
-- Terraform (planned)
-
-## Project Structure
-
-| Directory | Purpose |
-|-----------|---------|
-| apps/web | Learner application |
-| apps/api | Backend API |
-| packages/shared | Shared models and types |
-| packages/sync-engine | Offline synchronization |
-| services/ai-content | AI learning content |
-| infrastructure/terraform | Cloud infrastructure |
-| infrastructure/scripts | Infrastructure scripts |
-| tests/integration | Integration tests |
-| tests/e2e | End-to-end tests |
-| tests/fixtures | Synthetic test data |
-| docs | Project documentation |
-| .github/workflows | CI/CD automation |
-
-## Team Responsibilities
-
-| Team Member | Responsibility |
-|-------------|----------------|
-| Aashma Lama | Team Lead and Security |
-| Harold Ormeño | Learner Experience and Offline Application |
-| Elvis Ncube | Cloud Services, Integration and Synchronization |
-| Reshma Thomas | Learning Product, Content and AI Evaluation |
-| Ernest Lukheli | Synthetic Data, Monitoring and Evaluation |
-
-## Collaboration Guidelines
-
-1. Work on assigned components.
-2. Create a feature branch for development.
-3. Do not commit API keys or credentials.
-4. Open Pull Requests for proposed changes.
-5. Request reviews before merging.
-6. Document significant technical decisions.
-7. Keep GitHub Issues updated.
-
-## Current Status
-
-Repository architecture initialized.
-
-Application development and cloud infrastructure
-implementation are in progress or pending team kickoff.
-
-## Security
-
-Never commit:
-- API keys
-- Service account private keys
-- Passwords
-- Production environment files
-- Real learner personal information
-
-## Project Objective
-
-Build and demonstrate a working offline-first
-learning experience with reliable synchronization
-and appropriate AI-assisted learning capabilities.
-
-(THE INITIAL ROPSITORY STRUCTURE CONTAINS A DOCUMENTED PROJECT SKELETON, IT DOES NOT CONTAIN RUNNING FRONT-END AND BACK-END APPLICATIONS. THIS WAS DONE INTENTIONAL, SO THAT THE TEAMS WILL BUILD THE ACTUAL COMPONENTS INSIDE THESE DIRECTORIES.)
+Full authenticated browser acceptance and final
+real-device Android acceptance require separate
+verification. Successful compilation alone does
+not prove that every user journey passes.

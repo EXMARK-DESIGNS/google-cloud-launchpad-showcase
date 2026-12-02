@@ -28,7 +28,7 @@ https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/health
 API Documentation:
 https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs
 
-## Verified Release Snapshot
+## Historical Engineering Snapshot
 
 Date: 28 November 2026
 
@@ -62,13 +62,12 @@ https://github.com/LearnLite-Cloud-Build/LearnLite
 Official MMC submission:
 https://github.com/Mentor-Me-Collective/google-cloud-launchpad-showcase/pull/3
 
-## Outstanding Release Dependencies
+## Outstanding Acceptance Activities
 
-- Coordinate AI integration PR #20 deployment.
-- Confirm permanent frontend hosting.
-- Complete browser-based functional acceptance.
-- Incorporate updated executive summary.
-- Complete MMC review and approval.
+- Complete authenticated browser acceptance.
+- Complete final Android real-device acceptance.
+- Obtain MMC reviewer approval.
+- Review operational risks before production expansion.
 
 ## Operational Risks
 
@@ -90,10 +89,10 @@ NVIDIA credentials are managed through Secret Manager.
 This document represents the verified staging snapshot,
 not an assertion of full production readiness.
 
-## Final Backend Release — 28 November 2026
+## Historical Backend Release — 28 November 2026
 
 - Development PR #22: merged.
-- Active Cloud Run revision: `learnlite-api-staging-00010-xic`.
+- Revision at the 28 November release: `learnlite-api-staging-00010-xic`.
 - Traffic allocation: 100%.
 - Live health and AI route verification: passed.
 - Gemini, Firestore and NVIDIA acceptance: passed.
@@ -166,3 +165,25 @@ and server synchronization require connectivity.
   remain separate verification activities.
 
 <!-- WEB-RELEASE:END -->
+
+<!-- CURRENT-RELEASE:START -->
+## Latest Verified Release Configuration
+
+- Official website: https://learnlite-edu.web.app
+- Backend API: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
+- Google Cloud project: `learnlite-514514`
+- Region: `africa-south1`
+- Active revision at documentation review: `learnlite-api-staging-00014-qek`
+- Traffic allocation at verification: 100%.
+- Previous domain-migration rollback revision:
+  `learnlite-api-staging-00012-sow`.
+- AI acceptance revision: `learnlite-api-staging-00010-xic`.
+- Final application walkthrough: updated on 2 December 2026.
+- Firebase Hosting, authentication-domain and CORS checks: passed.
+- Authenticated browser and final Android acceptance: pending.
+- MMC official approval: pending.
+
+Historical revisions above describe the recorded
+engineering milestones, not simultaneous active deployments.
+
+<!-- CURRENT-RELEASE:END -->

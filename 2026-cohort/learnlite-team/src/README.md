@@ -1,130 +1,101 @@
----
+# LearnLite Source Code
 
-##  PHASE 0 — HACKATHON WARM-UP
+Learn anywhere. Teach everywhere.
 
-**Our LearnLite development journey begins here!**
+LearnLite is an offline-first, AI-assisted educational
+platform developed by the 2026 MentorMe Collective
+Google Cloud Launchpad cohort.
 
-On 6 November 2026, our team is participating
-in the Women in Tech × MMC × Newly
-Vibe Coding Hackathon.
+## Start Here
 
-We aim to build our first functional
-offline-first learning MVP.
+- [Project overview](../README.md)
+- [Backend setup](apps/api/README.md)
+- [Mobile and web setup](apps/mobile/README.md)
+- [Technical handover](../TECHNICAL-HANDOVER.md)
+- [Final release](../FINAL-RELEASE.md)
+- [MIT licence](../LICENSE)
 
-This hackathon is the foundation of our
-long-term LearnLite engineering project.
+Live application: https://learnlite-edu.web.app
 
-### 👉 [OPEN THE HACKATHON COMMAND CENTRE](./HACKATHON-WARMUP/README.md)
+## Implemented Technology
 
-**Development Platform:** Newly
+| Layer | Technology |
+|---|---|
+| Frontend | Expo, React Native, Expo Router, TypeScript |
+| Backend | Python, FastAPI, Uvicorn |
+| Web hosting | Firebase Hosting |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Compute | Google Cloud Run |
+| AI generation | Google Gemini |
+| AI verification | NVIDIA Nemotron |
+| Secrets | Google Secret Manager |
+| Containers | Docker and Artifact Registry |
+| Collaboration | GitHub and GitHub Actions |
 
-**Duration:** 2 Hours
-
-**Focus:** Offline Learning MVP
-
-**Cloud Infrastructure:** Not required
-for this phase.
-
-
-
-
-
-
-# LEARNLITE CAPSTONE PROJECT
-
-### Offline-First AI-Assisted Learning Platform
-
-LearnLite is a collaborative cloud engineering project
-focused on delivering educational content to learners
-in low-connectivity environments.
-
-The platform aims to support offline learning,
-learner progress tracking, secure synchronization,
-and AI-assisted educational experiences.
-
-## Technology Stack
-
-### Proposed Frontend
-- React
-- TypeScript
-- Progressive Web Application
-- IndexedDB
-
-### Proposed Backend
-- Node.js
-- TypeScript
-- Google Cloud Run
-- Firestore
-- Cloud Storage
-
-### AI Integration
-- NVIDIA AI services
-- Educator-reviewed learning content
-
-### Cloud Infrastructure
-- Google Cloud
-- Secret Manager
-- IAM
-- Cloud Logging and Monitoring
-- Terraform (planned)
-
-## Project Structure
+## Repository Structure
 
 | Directory | Purpose |
-|-----------|---------|
-| apps/web | Learner application |
-| apps/api | Backend API |
-| packages/shared | Shared models and types |
-| packages/sync-engine | Offline synchronization |
-| services/ai-content | AI learning content |
-| infrastructure/terraform | Cloud infrastructure |
-| infrastructure/scripts | Infrastructure scripts |
-| tests/integration | Integration tests |
-| tests/e2e | End-to-end tests |
-| tests/fixtures | Synthetic test data |
-| docs | Project documentation |
-| .github/workflows | CI/CD automation |
+|---|---|
+| apps/mobile/ | Active Android and web application |
+| apps/api/ | Active FastAPI backend |
+| apps/web/ | Earlier web planning and supporting material |
+| content/ | Educational content and Module 1 |
+| packages/shared/ | Shared project components |
+| packages/sync-engine/ | Offline synchronization components |
+| services/ai-content/ | AI content implementation and supporting tools |
+| ai-verification/ | AI evaluation evidence |
+| infrastructure/ | Infrastructure definitions and scripts |
+| tests/ | Supporting project tests |
+| docs/ | Architecture, API and security documentation |
+| .github/workflows/ | Automation and CI definitions |
+| HACKATHON-WARMUP/ | Historical project warm-up materials |
 
-## Team Responsibilities
+Not every historical directory represents a
+separately deployed production service.
 
-| Team Member | Responsibility |
-|-------------|----------------|
-| Aashma Lama | Team Lead and Security |
-| Harold Ormeño | Learner Experience and Offline Application |
-| Elvis Ncube | Cloud Services, Integration and Synchronization |
-| Reshma Thomas | Learning Product, Content and AI Evaluation |
-| Ernest Lukheli | Synthetic Data, Monitoring and Evaluation |
+## Development Workflow
 
-## Collaboration Guidelines
+1. Read the project-level README and architecture.
+2. Configure a separate Firebase development project.
+3. Start the local backend.
+4. Configure and start the mobile/web application.
+5. Validate authentication and the intended role.
+6. Test the feature with synthetic development data.
+7. Submit changes through a reviewed pull request.
 
-1. Work on assigned components.
-2. Create a feature branch for development.
-3. Do not commit API keys or credentials.
-4. Open Pull Requests for proposed changes.
-5. Request reviews before merging.
-6. Document significant technical decisions.
-7. Keep GitHub Issues updated.
+## Engineering Status
 
-## Current Status
+The MVP implementation and cloud deployment are complete.
 
-Repository architecture initialized.
+The public web application, Android APK and
+backend API have been delivered.
 
-Application development and cloud infrastructure
-implementation are in progress or pending team kickoff.
+The AI content API has passed recorded live
+Gemini and NVIDIA verification checks.
 
-## Security
+See the final release documentation for exact
+evidence, known limitations and remaining acceptance
+activities.
 
-Never commit:
-- API keys
-- Service account private keys
-- Passwords
-- Production environment files
-- Real learner personal information
+## Historical Project Material
 
-## Project Objective
+The November hackathon warm-up and original architecture
+planning remain available for educational reference.
 
-Build and demonstrate a working offline-first
-learning experience with reliable synchronization
-and appropriate AI-assisted learning capabilities.
+They describe earlier stages of the project and
+should not override the final implementation guides.
 
-(THE INITIAL ROPSITORY STRUCTURE CONTAINS A DOCUMENTED PROJECT SKELETON, IT DOES NOT CONTAIN RUNNING FRONT-END AND BACK-END APPLICATIONS. THIS WAS DONE INTENTIONAL, SO THAT THE TEAMS WILL BUILD THE ACTUAL COMPONENTS INSIDE THESE DIRECTORIES.)
+## Security and Responsible Development
+
+Never commit passwords, model credentials,
+service-account keys, real learner records
+or local environment files.
+
+Use a separate development project and
+least-privilege permissions.
+
+## Future Ideas
+
+See the project-level README for proposed
+improvements and opportunities for future scholars.

@@ -3,6 +3,14 @@
 
 **Mentor Me Collective | Google Cloud Launchpad | 2026 Cohort**
 
+**Live application:** https://learnlite-edu.web.app
+
+**Learn anywhere. Teach everywhere.**
+
+[Android app download](https://learnlite-edu.web.app) ·
+[Application walkthrough](presentation/LearnLite_presentation_video.mp4) ·
+[API documentation](https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs)
+
 ### 1. Project Overview
 
 LearnLite is an offline-first educational platform designed
@@ -56,18 +64,26 @@ Mobile features require final real-device acceptance testing.
 
 | Technology | Purpose |
 |---|---|
-| Google Cloud Run | Backend hosting |
-| Python / FastAPI | Application API |
-| Cloud Firestore | Application data and offline records |
-| Firebase Authentication | Identity and authorization |
-| Expo / React Native | Mobile and web frontend |
-| GitHub | Collaboration, CI and source control |
-| Google Gemini | AI content workflow components |
-| NVIDIA Nemotron | AI checking components in the merged repository |
+| Google Cloud Run | Containerized FastAPI backend |
+| Python / FastAPI / Uvicorn | Application API |
+| Cloud Firestore | Persistent application and offline synchronization records |
+| Firebase Authentication | User identity and verified role authorization |
+| Firebase Hosting | Public web application |
+| Expo / React Native / TypeScript | Android and browser frontend |
+| Google Gemini | Structured AI content generation |
+| NVIDIA Nemotron | AI-assisted claim verification |
+| Google Secret Manager | Server-side credentials |
+| Artifact Registry | Container image storage |
+| Docker | Backend packaging |
+| GitHub / GitHub Actions | Source control and engineering automation |
 
-The Gemini/Nemotron implementation and live execution
-status must be confirmed by the AI engineering team before
-final submission.
+Live Gemini generation, Firestore persistence and
+NVIDIA verification passed the recorded backend
+acceptance test on 28 November 2026.
+
+The AI authoring workflow is available through
+teacher-authorized backend APIs. Teacher review
+remains mandatory.
 
 ### 7. Google Cloud Architecture
 
@@ -98,59 +114,103 @@ Source snapshot: 240c5a7
 
 ### 9. Setup and Run Instructions
 
+Future scholars should use an isolated development
+project rather than modifying the shared staging
+environment.
+
 #### Backend
 
-Requirements:
-- Python and pip
-- Project dependencies
-- A configured Google Cloud/Firebase environment
-- Authorized access to the relevant development resources
+Install Python 3.12 and create a virtual environment.
 
-Backend source: src/apps/api/
-
-For a local container build, from the submission root:
+From the LearnLite submission directory:
 
 ```bash
-docker build -t learnlite-api ./src/apps/api
+cd src/apps/api
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+export GOOGLE_CLOUD_PROJECT="YOUR_DEV_PROJECT_ID"
+export CORS_ORIGINS="http://localhost:8081,http://localhost:19006"
+
+python dev_server.py --port 8000
 ```
 
-To run locally, configure the required development
-environment and follow the backend configuration in source.
+Configure a Firebase development project with
+Email/Password authentication enabled.
 
-#### Mobile
+The local API uses temporary in-memory records
+and still validates Firebase ID tokens.
 
-Requirements:
-- Node.js and npm
-- Expo development tooling
-- Firebase client configuration
+Health: http://127.0.0.1:8000/health
 
-From the submission root:
+API documentation: http://127.0.0.1:8000/docs
+
+For persistent Firestore development, cloud
+credentials and container instructions, see the
+[backend setup guide](src/apps/api/README.md).
+
+#### Mobile and Web
+
+In a second terminal, from the LearnLite
+submission directory:
 
 ```bash
 cd src/apps/mobile
 npm install
-npx expo start
+cp .env.example .env
 ```
 
-The exact setup commands and required environment variables
-must be validated against the final release by Harold.
+Fill in `.env` using the Firebase web configuration
+from your own development project.
 
-Never commit secrets, Firebase service-account private keys,
-passwords or private application credentials.
+Set:
 
-### 10. Staging Backend
+```dotenv
+EXPO_PUBLIC_API_URL=http://localhost:8000
+```
 
-API URL:
+Start the browser application:
 
-https://learnlite-api-staging-669554395089.africa-south1.run.app
+```bash
+npm run web
+```
 
-Health:
-GET /health
+Validate the source:
 
-API contract:
-GET /openapi.json
+```bash
+npm run typecheck
+```
 
-Protected endpoints require valid Firebase credentials.
+See the [mobile and web setup guide](src/apps/mobile/README.md)
+for Android development, native builds,
+environment variables and web exports.
+
+#### Security
+
+Do not commit passwords, service-account keys,
+AI credentials or local environment files.
+
+Teacher access requires administrator-managed
+Firebase custom claims.
+
+Use synthetic test data and isolated development resources.
+
+### 10. Deployed Application
+
+- Public website: https://learnlite-edu.web.app
+- Backend API: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
+- Health endpoint: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/health
+- Swagger documentation: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/docs
+- OpenAPI contract: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app/openapi.json
+
+Protected endpoints require valid Firebase ID tokens.
+
+The backend runs on Google Cloud Run in
+`africa-south1`.
+
+Latest verified revision at documentation review:
+`learnlite-api-staging-00014-qek`.
 
 ### 11. Testing and Verification
 
@@ -189,8 +249,7 @@ Presentation (maximum eight slides):
 | Reshma Thomas | AI-assisted learning content, evaluation and content integration |
 | Ernest Lukheli | Quality assurance, test evaluation and release verification |
 
-Final individual contributions and GitHub usernames
-must be confirmed by the team.
+Contributor roles and GitHub profiles are listed below.
 
 ### 15. Project Summary
 
@@ -198,26 +257,41 @@ must be confirmed by the team.
 
 ### 16. Known Limitations
 
-- Final mobile/device testing requires QA confirmation.
-- Offline synchronization behavior must be verified
-  through the final application build.
-- Some offline synchronization records are separate from
-  server-side lesson progress and gamification.
-- Final AI integration and production-readiness claims
-  require engineering verification.
+- Initial authentication and content downloads require connectivity.
+- Offline functionality depends on the device and supported content.
+- Final authenticated browser and Android acceptance remain separate checks.
+- The advanced AI content builder is API-based in the delivered MVP.
+- Teacher approval remains required for AI-assisted content.
+- The reported 27-claim AI evaluation achieved 23/27 agreement (85.2%), below the 90% target.
+- The successful live AI test used a limited two-block lesson.
+- The iOS release is outside the current MVP.
+- Production-scale availability and performance have not been established.
+- MMC official approval remains pending.
 
-### 17. Future Improvements
+### 17. Future Ideas
 
-- Expanded multilingual learning content
-- Enhanced accessibility
-- Improved offline learning analytics
-- More AI-assisted teacher tools
-- Advanced classroom reporting
-- Production scaling and monitoring
+Future cohorts can extend LearnLite in several directions:
+
+| Opportunity | Suggested next step |
+|---|---|
+| Offline reliability | Test restart recovery, interrupted synchronization and conflict resolution on real devices |
+| Multilingual learning | Add educator-reviewed content and localized interfaces |
+| Accessibility | Audit screen-reader support, contrast and keyboard navigation |
+| AI-assisted authoring | Integrate the reviewed AI content workflow into the educator interface |
+| AI quality | Expand evaluation datasets and improve agreement beyond the existing target |
+| Classroom analytics | Provide actionable learner progress and participation reports |
+| Cloud reliability | Establish monitoring, alerting, backup and recovery procedures |
+| Cost optimization | Measure Cloud Run, Firestore and AI inference usage before scaling |
+| Automated delivery | Expand CI with repeatable environment and end-to-end acceptance checks |
+| Education partnerships | Evaluate the product with authorized educators and representative learners |
+
+Begin with the existing setup guides and tests.
+Keep new cloud resources isolated and document
+any changes to architecture or security.
 
 ### 18. License
 
-Open-source license: MIT License — approved by the LearnLite team.
+LearnLite's original software is released under the [MIT License](LICENSE).
 
 Do not assume permission to redistribute third-party images,
 sounds, models or other assets until rights are verified.
@@ -232,7 +306,7 @@ Launchpad Program.
 
 - **Source repository:** https://github.com/LearnLite-Cloud-Build/LearnLite
 - **Android MVP releases:** https://github.com/LearnLite-Cloud-Build/LearnLite/releases
-- **Backend staging API:** https://learnlite-api-staging-669554395089.africa-south1.run.app
+- **Backend staging API:** https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
 - **Release and testing:** [Release evidence](docs/RELEASE-AND-TESTING.md)
 - **Project summary:** [Written summary](docs/PROJECT-SUMMARY.md)
 
@@ -253,8 +327,7 @@ Launchpad Program.
 - **Android real-device QA report:** Pending team sign-off
 
 The iOS build has not been completed for this MVP.
-AI integration status must be verified against the final
-approved code and live deployment results.
+Recorded AI acceptance results are documented in [FINAL-RELEASE.md](FINAL-RELEASE.md).
 
 <!-- FINAL-DELIVERABLES:START -->
 ## Final Submission Deliverables
@@ -280,14 +353,13 @@ Firestore persistence and NVIDIA Nemotron verification.
 The tested candidate is revision
 `learnlite-api-staging-00010-xic`.
 
-PR #22 has been merged and the verified backend
-revision has been promoted to 100% traffic.
+PR #22 was merged and the verified revision was promoted to 100% traffic at that release. The later domain migration introduced a CORS-only configuration revision.
 <!-- FINAL-DELIVERABLES:END -->
 
-## Final Backend Release — 28 November 2026
+## Historical Backend Release — 28 November 2026
 
 - Development PR #22: merged.
-- Active Cloud Run revision: `learnlite-api-staging-00010-xic`.
+- Revision at the 28 November release: `learnlite-api-staging-00010-xic`.
 - Traffic allocation: 100%.
 - Live health and AI route verification: passed.
 - Gemini, Firestore and NVIDIA acceptance: passed.

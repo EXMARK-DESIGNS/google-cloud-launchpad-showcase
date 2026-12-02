@@ -14,15 +14,12 @@ and retains its educator-review draft status.
 The presentation video has been replaced with the final version.
 Engineering acceptance results remain documented in the written project summary.
 
-The final enhanced backend candidate passed live
-acceptance on 28 November 2026. PR #22 approval,
-traffic promotion and final Android smoke testing
-are tracked separately.
+The enhanced backend passed recorded live acceptance on 28 November 2026. PR #22 was merged and the verified revision was promoted. Final Android acceptance remains separately tracked.
 
-## Final Backend Release — 28 November 2026
+## Historical Backend Release — 28 November 2026
 
 - Development PR #22: merged.
-- Active Cloud Run revision: `learnlite-api-staging-00010-xic`.
+- Revision at the 28 November release: `learnlite-api-staging-00010-xic`.
 - Traffic allocation: 100%.
 - Live health and AI route verification: passed.
 - Gemini, Firestore and NVIDIA acceptance: passed.
@@ -112,3 +109,25 @@ LearnLite team.
 - Official application: https://learnlite-edu.web.app
 
 <!-- FINAL-VIDEO:END -->
+
+<!-- CURRENT-RELEASE:START -->
+## Latest Verified Release Configuration
+
+- Official website: https://learnlite-edu.web.app
+- Backend API: https://learnlite-api-staging-2b3f7uky3q-bq.a.run.app
+- Google Cloud project: `learnlite-514514`
+- Region: `africa-south1`
+- Active revision at documentation review: `learnlite-api-staging-00014-qek`
+- Traffic allocation at verification: 100%.
+- Previous domain-migration rollback revision:
+  `learnlite-api-staging-00012-sow`.
+- AI acceptance revision: `learnlite-api-staging-00010-xic`.
+- Final application walkthrough: updated on 2 December 2026.
+- Firebase Hosting, authentication-domain and CORS checks: passed.
+- Authenticated browser and final Android acceptance: pending.
+- MMC official approval: pending.
+
+Historical revisions above describe the recorded
+engineering milestones, not simultaneous active deployments.
+
+<!-- CURRENT-RELEASE:END -->
