@@ -11,9 +11,8 @@
 The Module 1 lesson plan was authored by Reshma Thomas
 and retains its educator-review draft status.
 
-The presentation video predates the latest live AI
-acceptance. Updated acceptance results are recorded
-in the written project summary.
+The presentation video has been replaced with the final version.
+Engineering acceptance results remain documented in the written project summary.
 
 The final enhanced backend candidate passed live
 acceptance on 28 November 2026. PR #22 approval,
@@ -98,3 +97,18 @@ and server synchronization require connectivity.
   remain separate verification activities.
 
 <!-- WEB-RELEASE:END -->
+
+<!-- FINAL-VIDEO:START -->
+## Final Presentation and Application Walkthrough
+
+The previous presentation recording has been replaced
+with the final presentation video provided by the
+LearnLite team.
+
+- [Watch or Download Final Presentation](presentation/LearnLite_presentation_video.mp4)
+- Duration: 4 minutes, 54 seconds
+- Resolution: Full HD (1920 x 1080)
+- Format: MP4
+- Official application: https://learnlite-edu.web.app
+
+<!-- FINAL-VIDEO:END -->

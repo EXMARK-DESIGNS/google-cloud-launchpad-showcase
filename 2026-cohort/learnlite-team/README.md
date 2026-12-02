@@ -360,3 +360,18 @@ and server synchronization require connectivity.
   remain separate verification activities.
 
 <!-- WEB-RELEASE:END -->
+
+<!-- FINAL-VIDEO:START -->
+## Final Presentation and Application Walkthrough
+
+The previous presentation recording has been replaced
+with the final presentation video provided by the
+LearnLite team.
+
+- [Watch or Download Final Presentation](presentation/LearnLite_presentation_video.mp4)
+- Duration: 4 minutes, 54 seconds
+- Resolution: Full HD (1920 x 1080)
+- Format: MP4
+- Official application: https://learnlite-edu.web.app
+
+<!-- FINAL-VIDEO:END -->
